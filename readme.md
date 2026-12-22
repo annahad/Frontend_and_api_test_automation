@@ -1,4 +1,4 @@
-# 🚀 Automation Testing Tasks (API & Frontend)
+# 🚀Frontend & API Test Automation Framework. This project showcases an end-to-end (E2E) and API test automation framework..
 
 This repository contains my solution to the assigned technical tasks. The project documents my fast-paced learning of a new technology stack (**JavaScript & Playwright**) and my professional transition toward web automation.
 
@@ -24,7 +24,7 @@ The project is ready for immediate execution after local configuration.
 ### 1. Clone repository & install dependencies
 
 ```bash
-git clone https://github.com/annahad/Moxymind_TechTasks.git
+git clone https://github.com/annahad/Frontend_and_api_test_automation.git
 cd Moxymind_TechTasks
 npm install
 npx playwright install
@@ -58,7 +58,7 @@ Backend layer validation:
 
 CRUD Operations: Testing GET (data retrieval) and POST (user creation)
 Data-Driven Testing: External storage of test data in data_users.json
-Performance: Response time checks (limit set under 500 ms)
+Performance: Response time checks (limit set under 400 ms)
 📈 Technical Debt & Learning Path
 
 As this is my first comprehensive project using JavaScript and Playwright, my next steps will focus on:
