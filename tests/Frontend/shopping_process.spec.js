@@ -34,9 +34,9 @@ test('Whole order process ', async ({ page }) => {
 
     // Check checkout site and fill delivery information
     await expect(page).toHaveURL(/checkout-step-one.html/);
-    await page.locator('[data-test="firstName"]').fill('Anna');
-    await page.locator('[data-test="lastName"]').fill('Hadidomova');
-    await page.locator('[data-test="postalCode"]').fill('05981');
+    await page.locator('[data-test="firstName"]').fill('John');
+    await page.locator('[data-test="lastName"]').fill('Dove');
+    await page.locator('[data-test="postalCode"]').fill('12345');
     await page.locator('[data-test="continue"]').click();
 
     // Final summarization 
