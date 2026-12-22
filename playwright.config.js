@@ -1,6 +1,4 @@
-
 import { defineConfig, devices } from '@playwright/test';
-
 
 /**
  * @see https://playwright.dev/docs/test-configuration
@@ -16,7 +14,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['html', { open: 'always' }]],
+  reporter: process.env.CI ? [['html', { open: 'never' }]] : [['html', { open: 'always' }]],
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
@@ -32,7 +30,7 @@ export default defineConfig({
     // API
     //=========
     {
-      name:'Api',
+      name: 'Api',
       testDir: './tests/Api',
       use: {
         baseURL: 'https://reqres.in',
@@ -45,46 +43,10 @@ export default defineConfig({
       name: 'Frontend',
       testDir: './tests/Frontend',
       use: {
-        ...devices['Desktop Chrome'] ,
+        ...devices['Desktop Chrome'],
+        channel: 'chrome',
         baseURL: 'https://www.saucedemo.com',
       },
     },
-    /*{
-      name: 'Frontend',
-      testDir: './tests/Frontend',
-      use: {
-        ...devices['Desktop firefox'],
-        baseURL: 'https://www.saucedemo.com',
-      },
-    },*/
   ],
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
-
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });
-
